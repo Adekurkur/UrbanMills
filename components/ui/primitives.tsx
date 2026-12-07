@@ -21,8 +21,8 @@ export function Card({ className, ...props }: ComponentProps<"section">) {
 }
 
 export function Badge({ children }: { children: string }) {
-  const tone = ["Active", "Completed", "On target"].includes(children) ? "positive" :
-    children === "At risk" ? "negative" : ["Near target", "In Progress"].includes(children) ? "warning" : "neutral";
+  const tone = ["Active", "Completed", "On target", "Recorded", "Within budget"].includes(children) ? "positive" :
+    ["At risk", "Overdue", "Over budget"].includes(children) ? "negative" : ["Near target", "In Progress", "Fully utilized"].includes(children) ? "warning" : "neutral";
   return <span className={`badge badge-${tone}`}><span aria-hidden="true" />{children}</span>;
 }
 

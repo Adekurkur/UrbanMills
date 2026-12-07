@@ -3,8 +3,9 @@
 import { BarChart3, ChevronLeft, Menu, Moon, PanelLeftOpen, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore, useState } from "react";
+import { useEffect, useSyncExternalStore, useState } from "react";
 import { navigation } from "@/lib/navigation";
+import { setTheme, subscribePreferences, syncTheme } from "@/lib/preferences";
 import { Button } from "./ui/primitives";
 
 function subscribe(callback: () => void) {
@@ -20,10 +21,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const dark = useSyncExternalStore(subscribe, () => document.documentElement.dataset.theme === "dark", () => false);
   const current = navigation.find(({ path }) => path === pathname)?.name ?? "Marketing Hub";
 
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    media.addEventListener("change", syncTheme);
+    const unsubscribe = subscribePreferences(syncTheme);
+    return () => {
+      media.removeEventListener("change", syncTheme);
+      unsubscribe();
+    };
+  }, []);
+
   function toggleTheme() {
-    const theme = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem("marketing-hub-theme", theme); } catch { /* Storage is optional. */ }
+    setTheme(dark ? "light" : "dark");
   }
 
   return (

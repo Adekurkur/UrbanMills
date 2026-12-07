@@ -1,6 +1,18 @@
 # Marketing Hub
 
-Phase 1 (US001) delivers a marketing executive dashboard with strategy planning, KPI reporting, activity outputs, and a summary calculated from mock data. The seven other navigation modules show Coming Soon pages.
+Marketing Hub includes the executive dashboard and seven workspace pages backed by mock data.
+
+| Page | Available features |
+| --- | --- |
+| Planning & Strategy | Strategy register with objectives, owners, dates, progress, and achievement |
+| Target & KPI | KPI results, target comparison, and monthly performance charts |
+| Marketing Activities | Activity schedule, completion dates, and overdue status |
+| Output & Results | Expected deliverables and recorded outcomes |
+| Budget Management | Sample allocations, spend, balance, and utilization by strategy |
+| Executive Reports | Filtered summary and charts with browser printing or PDF saving |
+| Settings | Theme and default table page size saved in the current browser |
+
+Reporting pages support shareable date, strategy, and channel filters. Registers offer search, status filtering, pagination, and CSV export for all matching rows. Reporting data is read-only and the application uses local mock records.
 
 ## Run locally
 
@@ -31,6 +43,7 @@ The reporting interface uses English copy and Indonesian date, number, percentag
 - Strategy progress and overall activity completion equal completed activities divided by scheduled activities in scope. A zero denominator displays an em dash.
 - The KPI detail table sums observations only within the same metric and unit. Achievement is actual divided by planned, and the signed gap is actual minus planned. A zero planned target has no achievement percentage.
 - Overall target achievement is the unweighted mean of measurable per-KPI percentages. The monthly trend and each strategy’s achievement apply the same calculation within their respective scopes. Achievement can exceed 100%. The comparison chart normalizes each KPI to a 100% baseline, with planned and actual values shown in their original units in tooltips and in the table.
+- Budget allocations use independent sample records in whole rupiah, dated at month-end. The date range can include future allocations, while spending is recognized only through the reporting cutoff. Remaining budget is planned less spending, and utilization is spending divided by the planned amount. Actual spending is separate from attributed revenue.
 - Performance is On target at 100% or higher, Near target between 85% and 100%, At risk below 85%, and No target without a measurable denominator. The executive summary lists KPIs on target, at-risk strategies, overdue work, follow-up actions, and readiness priorities for planned strategies.
 
 ## Project structure

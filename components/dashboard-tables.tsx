@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { formatDate, formatNumber, formatPercent, formatValue } from "@/lib/format";
 import { type DashboardData } from "@/lib/dashboard-service";
+import { usePageSize } from "@/lib/preferences";
 import { performance } from "@/lib/reporting";
 import { Empty } from "./dashboard-charts";
 import { Badge, Button, Card, Progress } from "./ui/primitives";
@@ -12,7 +13,7 @@ function ReportTable({ title, description, columns, rows }: {
   title: string; description: string; columns: string[]; rows: { id: string; cells: ReactNode[] }[];
 }) {
   const [page, setPage] = useState(0);
-  const pageSize = 6;
+  const pageSize = usePageSize();
   const lastPage = Math.max(0, Math.ceil(rows.length / pageSize) - 1);
   const current = Math.min(page, lastPage);
   const start = current * pageSize;

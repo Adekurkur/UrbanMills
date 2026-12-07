@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Marketing performance, strategy, and activity reporting.",
 };
 
-const initializeTheme = `try { var theme = localStorage.getItem('marketing-hub-theme'); document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}`;
+const initializeTheme = `try { var theme = localStorage.getItem('marketing-hub-theme'); document.documentElement.dataset.theme = (theme === 'dark' || theme === 'light') ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
