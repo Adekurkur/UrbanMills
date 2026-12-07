@@ -42,7 +42,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <aside id="navigation" className={`sidebar ${mobile ? "sidebar-open" : ""}`}>
         <div className="brand">
           <Link href="/" onClick={() => setMobile(false)} aria-label="Urban Mills home" className="brand-link">
-            <Image src="/urban-mills.png" alt="Urban Mills" width={100} height={91} className="urban-logo" unoptimized />
+            <Image src="/urban-mills-flat.png" alt="Urban Mills" width={232} height={287} className="urban-logo" unoptimized />
           </Link>
           <Button variant="ghost" className="mobile-close" aria-label="Close navigation" onClick={() => setMobile(false)}><X size={18} /></Button>
         </div>
