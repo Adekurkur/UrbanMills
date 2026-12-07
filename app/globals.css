@@ -284,3 +284,8 @@ tbody tr:hover { background: var(--hover); }
   .module-reports .card { break-inside: avoid; }
   .module-reports .module-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.urban-logo { width: 100px; max-width: 100%; height: auto; border-radius: 6px; }
+@media (min-width: 841px) {
+  .workspace-collapsed .urban-logo { width: 38px; }
+}

@@ -1,6 +1,7 @@
 "use client";
 
-import { BarChart3, ChevronLeft, Menu, Moon, PanelLeftOpen, Sun, X } from "lucide-react";
+import { ChevronLeft, Menu, Moon, PanelLeftOpen, Sun, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore, useState } from "react";
@@ -40,9 +41,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {mobile && <button className="mobile-overlay" aria-label="Close navigation" onClick={() => setMobile(false)} />}
       <aside id="navigation" className={`sidebar ${mobile ? "sidebar-open" : ""}`}>
         <div className="brand">
-          <Link href="/" onClick={() => setMobile(false)} aria-label="Marketing Hub home" className="brand-link">
-            <span className="brand-mark"><BarChart3 size={21} strokeWidth={2.5} /></span>
-            <span className="sidebar-text brand-title">Marketing<span>Hub</span><small>Management workspace</small></span>
+          <Link href="/" onClick={() => setMobile(false)} aria-label="Urban Mills home" className="brand-link">
+            <Image src="/urban-mills.png" alt="Urban Mills" width={100} height={91} className="urban-logo" unoptimized />
           </Link>
           <Button variant="ghost" className="mobile-close" aria-label="Close navigation" onClick={() => setMobile(false)}><X size={18} /></Button>
         </div>
