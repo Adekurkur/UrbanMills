@@ -286,7 +286,11 @@ tbody tr:hover { background: var(--hover); }
 }
 
 .urban-logo { width: 72px; max-width: 100%; height: auto; clip-path: polygon(0 29.4%, 73.1% 0, 100% 0, 100% 72%, 29.2% 100%, 0 100%); }
-.brand-link { margin-inline: auto; }
+.brand-link { margin-inline: auto; flex-direction: column; }
+.brand-caption { display: flex; align-items: center; gap: 9px; }
+@media (max-width: 840px) {
+  .workspace-collapsed .brand-caption { display: flex; }
+}
 @media (min-width: 841px) {
   .workspace-collapsed .urban-logo { width: 38px; }
 }

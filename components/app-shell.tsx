@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, Menu, Moon, PanelLeftOpen, Sun, X } from "lucide-react";
+import { BarChart3, ChevronLeft, Menu, Moon, PanelLeftOpen, Sun, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -43,6 +43,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="brand">
           <Link href="/" onClick={() => setMobile(false)} aria-label="Urban Mills home" className="brand-link">
             <Image src="/urban-mills-flat.png" alt="Urban Mills" width={232} height={287} className="urban-logo" unoptimized />
+            <span className="brand-caption sidebar-text">
+              <span className="brand-mark"><BarChart3 size={20} aria-hidden="true" /></span>
+              <span className="brand-title">Marketing<span>Hub</span><small>Management workspace</small></span>
+            </span>
           </Link>
           <Button variant="ghost" className="mobile-close" aria-label="Close navigation" onClick={() => setMobile(false)}><X size={18} /></Button>
         </div>
